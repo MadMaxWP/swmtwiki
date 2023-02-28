@@ -1,0 +1,6 @@
+/.kube/
+/.toolskube/
+/error.log
+/logs/
+/replica.my.cnf
+/service.manifest
