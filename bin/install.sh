@@ -12,7 +12,9 @@ DB_PASS=$(grep password $HOME/replica.my.cnf | awk '{print $3}')
 TOOL=$(whoami | cut -d. -f2)
 
 function git_clone() {
-    git clone --recurse-submodules https://gerrit.wikimedia.org/r/${1}
+    # Only clone the HEAD branch to speed things up
+    git clone --single-branch --recurse-submodules \
+        https://gerrit.wikimedia.org/r/${1}
 }
 
 if [[ -d $WIKI_DIR ]]; then
@@ -24,7 +26,7 @@ fi
 mkdir -p $WIKI_DIR
 cd $WIKI_DIR
 
-git clone https://gerrit.wikimedia.org/r/mediawiki/core .
+git clone --single-branch https://gerrit.wikimedia.org/r/mediawiki/core .
 
 cd $WIKI_DIR/skins
 git_clone mediawiki/skins/Vector
