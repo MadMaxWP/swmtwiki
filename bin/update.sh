@@ -12,7 +12,9 @@ function die {
 cd $HOME/public_html/w/ || die 'No MediaWiki directory'
 
 for dir in . extensions/*/ skins/*/; do
-    git -C "$dir" pull --rebase || {
+    HEAD=$(git -C "$dir" rev-parse --abbrev-ref HEAD)
+    git -C "$dir" pull --rebase origin $HEAD ||
+    {
         git -C "$dir" checkout @ .
         die "Git pull for $dir failed; git checkout returned $?"
     }
