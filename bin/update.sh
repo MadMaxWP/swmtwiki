@@ -16,7 +16,7 @@ for dir in . extensions/*/ skins/*/; do
         git -C "$dir" checkout @ .
         die "Git pull for $dir failed; git checkout returned $?"
     }
-    git -C "$dir" submodule update
+    git -C "$dir" submodule update --init --recursive
 done
 
 composer update --no-interaction --no-dev --optimize-autoloader ||

@@ -18,25 +18,30 @@ fi
 mkdir -p $WIKI_DIR
 cd $WIKI_DIR
 
+function git_clone() {
+    git clone --recurse-submodules https://gerrit.wikimedia.org/r/${1}
+}
+
 git clone https://gerrit.wikimedia.org/r/mediawiki/core .
 
 cd $WIKI_DIR/skins
-git clone https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
+git_clone mediawiki/skins/Vector
 
 cd $WIKI_DIR/extensions
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/CodeEditor
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/CodeMirror
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/Gadgets
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/Interwiki
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/ParserFunctions
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/PluggableAuth
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/QuickInstantCommons
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/Scribunto
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/SyntaxHighlight_GeSHi
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/TemplateData
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/TemplateStyles
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/WSOAuth
-git clone https://gerrit.wikimedia.org/r/mediawiki/extensions/WikiEditor
+git_clone mediawiki/extensions/CodeEditor
+git_clone mediawiki/extensions/CodeMirror
+git_clone mediawiki/extensions/Gadgets
+git_clone mediawiki/extensions/Interwiki
+git_clone mediawiki/extensions/ParserFunctions
+git_clone mediawiki/extensions/PluggableAuth
+git_clone mediawiki/extensions/QuickInstantCommons
+git_clone mediawiki/extensions/Scribunto
+git_clone mediawiki/extensions/SyntaxHighlight_GeSHi
+git_clone mediawiki/extensions/TemplateData
+git_clone mediawiki/extensions/TemplateStyles
+git_clone mediawiki/extensions/VisualEditor
+git_clone mediawiki/extensions/WSOAuth
+git_clone mediawiki/extensions/WikiEditor
 
 cd $WIKI_DIR
 cp composer.local.json-sample composer.local.json
