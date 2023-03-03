@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
-# Update git clones, composer libraries, and database.
+# Install and initialize a MediaWiki instance
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
-set -euxo pipefail
+set -euo pipefail
 
+BIN_DIR=$HOME/bin
+ETC_DIR=$HOME/etc
 WIKI_DIR=$HOME/public_html/w
 DB_USER=$(grep user $HOME/replica.my.cnf | awk '{print $3}')
 DB_PASS=$(grep password $HOME/replica.my.cnf | awk '{print $3}')
 TOOL=$(whoami | cut -d. -f2)
+
+function git_clone() {
+    git clone --recurse-submodules https://gerrit.wikimedia.org/r/${1}
+}
 
 if [[ -d $WIKI_DIR ]]; then
     echo "ERROR: $WIKI_DIR exists." 1>&2
@@ -17,10 +23,6 @@ fi
 
 mkdir -p $WIKI_DIR
 cd $WIKI_DIR
-
-function git_clone() {
-    git clone --recurse-submodules https://gerrit.wikimedia.org/r/${1}
-}
 
 git clone https://gerrit.wikimedia.org/r/mediawiki/core .
 
@@ -47,6 +49,10 @@ cd $WIKI_DIR
 cp composer.local.json-sample composer.local.json
 composer update --no-interaction --no-dev --optimize-autoloader
 
+# Run the MediaWiki installer to initialize the wiki's database on ToolsDB.
+# The new wiki will have a [[User:Admin]] with the same password as the tool's
+# database user from $HOME/replica.my.cnf.
+OLD_UMASK=$(umask); umask 0007
 php maintenance/run.php install \
     --dbname="${DB_USER}__mediawiki" \
     --dbserver="tools.db.svc.wikimedia.cloud" \
@@ -57,3 +63,15 @@ php maintenance/run.php install \
     --pass="${DB_PASS}" \
     "${TOOL}" \
     "Admin"
+umask $OLD_UMASK
+
+# Replace installer generated LocalSettings with our own
+rm $WIKI_DIR/LocalSettings.php
+ln -s $ETC_DIR/LocalSettings.php $WIKI_DIR/LocalSettings.php
+
+# Create initial PrivateSettings
+OLD_UMASK=$(umask); umask 0007
+SECRET_KEY=$(php -r 'echo substr(bin2hex(random_bytes(32)), 0, 64);')
+UPGRADE_KEY=$(php -r 'echo substr(bin2hex(random_bytes(8)), 0, 16);')
+env ${BIN_DIR}/expand.sh <${ETC_DIR}/PrivateSettings.php.tmpl >>${WIKI_DIR}/PrivateSettings.php
+umask $OLD_UMASK
