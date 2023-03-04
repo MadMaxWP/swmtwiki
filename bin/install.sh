@@ -76,7 +76,10 @@ ln -s $ETC_DIR/LocalSettings.php $WIKI_DIR/LocalSettings.php
 
 # Create initial PrivateSettings
 OLD_UMASK=$(umask); umask 0007
-SECRET_KEY=$(php -r 'echo substr(bin2hex(random_bytes(32)), 0, 64);')
-UPGRADE_KEY=$(php -r 'echo substr(bin2hex(random_bytes(8)), 0, 16);')
-env ${BIN_DIR}/expand.sh <${ETC_DIR}/PrivateSettings.php.tmpl >${ETC_DIR}/PrivateSettings.php
+SECRET_KEY=$(php -r 'echo substr(bin2hex(random_bytes(32)), 0, 64);') \
+UPGRADE_KEY=$(php -r 'echo substr(bin2hex(random_bytes(8)), 0, 16);') \
+${BIN_DIR}/expand.sh <${ETC_DIR}/PrivateSettings.php.tmpl >${ETC_DIR}/PrivateSettings.php
 umask $OLD_UMASK
+
+# Run database update to add any tables needed by the installed extensions
+php maintenance/run.php update --quick
