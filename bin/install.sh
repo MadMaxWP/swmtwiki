@@ -78,5 +78,5 @@ ln -s $ETC_DIR/LocalSettings.php $WIKI_DIR/LocalSettings.php
 OLD_UMASK=$(umask); umask 0007
 SECRET_KEY=$(php -r 'echo substr(bin2hex(random_bytes(32)), 0, 64);')
 UPGRADE_KEY=$(php -r 'echo substr(bin2hex(random_bytes(8)), 0, 16);')
-env ${BIN_DIR}/expand.sh <${ETC_DIR}/PrivateSettings.php.tmpl >>${WIKI_DIR}/PrivateSettings.php
+env ${BIN_DIR}/expand.sh <${ETC_DIR}/PrivateSettings.php.tmpl >${ETC_DIR}/PrivateSettings.php
 umask $OLD_UMASK
