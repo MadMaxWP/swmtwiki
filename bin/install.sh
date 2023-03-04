@@ -23,10 +23,13 @@ if [[ -d $WIKI_DIR ]]; then
     exit 1
 fi
 
+# The mediawiki/core repo is big and slow to clone on the NFS $HOME in
+# Toolforge. Speed things up a bit by first cloning to a local directory and
+# then moving the clone to $HOME.
+git clone --single-branch https://gerrit.wikimedia.org/r/mediawiki/core /tmp/w
 mkdir -p $WIKI_DIR
-cd $WIKI_DIR
-
-git clone --single-branch https://gerrit.wikimedia.org/r/mediawiki/core .
+rmdir $WIKI_DIR
+mv /tmp/w $WIKI_DIR
 
 cd $WIKI_DIR/skins
 git_clone mediawiki/skins/Vector
