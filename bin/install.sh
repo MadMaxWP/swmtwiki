@@ -83,3 +83,6 @@ umask $OLD_UMASK
 
 # Run database update to add any tables needed by the installed extensions
 php maintenance/run.php update --quick
+
+# Copy files into MediaWiki locations
+cp -r $ETC_DIR/content/images $WIKI_DIR

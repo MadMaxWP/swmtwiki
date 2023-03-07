@@ -29,6 +29,7 @@ $wgArticlePath = '/wiki/$1';
 $wgResourceBasePath = $wgScriptPath;
 
 $wgMetaNamespace = 'Project';
+$wgFavicon = "$wgScriptPath/images/0/04/Favicon.svg";
 
 $wgEnableEmail = false;
 $wgEnableUserEmail = true;
