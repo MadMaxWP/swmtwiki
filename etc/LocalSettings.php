@@ -30,6 +30,10 @@ $wgResourceBasePath = $wgScriptPath;
 
 $wgMetaNamespace = 'Project';
 $wgFavicon = "$wgScriptPath/images/0/04/Favicon.svg";
+$wgLogos = [
+	'svg' => "$wgScriptPath/images/6/6f/Logo.svg",
+	'icon' => "$wgScriptPath/images/6/6f/Logo.svg",
+];
 
 $wgEnableEmail = false;
 $wgEnableUserEmail = true;
