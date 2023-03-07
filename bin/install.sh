@@ -86,3 +86,18 @@ php maintenance/run.php update --quick
 
 # Copy files into MediaWiki locations
 cp -r $ETC_DIR/content/images $WIKI_DIR
+
+# Import wiki pages
+function import_page() {
+    local title="${1}"
+    local src="${2}"
+    (
+        cd $WIKI_DIR;
+        php maintenance/run.php edit \
+            --summary='Installer import' \
+            --no-rc \
+            "${title}" < "$ETC_DIR/content/pages/${src}"
+    )
+}
+import_page "Project:Privacy policy" "Project/Privacy_policy.wiki"
+import_page "Project:General disclaimer" "Project/General_disclaimer.wiki"
