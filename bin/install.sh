@@ -90,22 +90,11 @@ umask $OLD_UMASK
 # Copy files into MediaWiki locations
 cp -r $ETC_DIR/content/images $WIKI_DIR
 
-# Import wiki pages
-function import_page() {
-    local title="${1}"
-    local src="${2}"
-    mwmaint edit \
-        --summary='Installer import' \
-        --no-rc \
-        "${title}" < "$ETC_DIR/content/pages/${src}"
-}
-import_page "Project:Privacy policy" "Project/Privacy_policy.wiki"
-import_page "Project:General disclaimer" "Project/General_disclaimer.wiki"
-import_page "MediaWiki:Common.js" "MediaWiki/Common.js"
-import_page "Help:Initial setup" "Help/Initial_setup.wiki"
-
 # Load interwiki data
 mwmaint sql "$ETC_DIR/content/sql/interwiki.sql"
 
 # Run database update to add any tables needed by the installed extensions
 mwmaint update --quick
+
+# Import wiki pages
+$BIN_DIR/import-pages.sh
