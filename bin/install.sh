@@ -45,6 +45,7 @@ git_clone mediawiki/extensions/CodeEditor
 git_clone mediawiki/extensions/CodeMirror
 git_clone mediawiki/extensions/Gadgets
 git_clone mediawiki/extensions/Interwiki
+git_clone mediawiki/extensions/JsonConfig
 git_clone mediawiki/extensions/ParserFunctions
 git_clone mediawiki/extensions/PluggableAuth
 git_clone mediawiki/extensions/QuickInstantCommons
