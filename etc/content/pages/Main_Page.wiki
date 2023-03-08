@@ -1,0 +1,3 @@
+'''MediaWiki on Toolforge''' has been installed.
+
+See [[Help:Initial setup]] for instructions on completing the initial configuration for this wiki.
