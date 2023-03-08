@@ -17,6 +17,12 @@ function git_clone() {
         https://gerrit.wikimedia.org/r/${1}
 }
 
+function mwmaint() {
+    pushd $WIKI_DIR;
+    php maintenance/run.php "$@"
+    popd
+}
+
 if [[ -d $WIKI_DIR ]]; then
     echo "ERROR: $WIKI_DIR exists." 1>&2
     echo "ERROR: cowardly refusing to continue." 1>&2
@@ -58,7 +64,7 @@ composer update --no-interaction --no-dev --optimize-autoloader
 # The new wiki will have a [[User:Admin]] with the same password as the tool's
 # database user from $HOME/replica.my.cnf.
 OLD_UMASK=$(umask); umask 0007
-php maintenance/run.php install \
+mwmaint install \
     --dbname="${DB_USER}__mediawiki" \
     --dbserver="tools.db.svc.wikimedia.cloud" \
     --dbuser="${DB_USER}" \
@@ -81,9 +87,6 @@ UPGRADE_KEY=$(php -r 'echo substr(bin2hex(random_bytes(8)), 0, 16);') \
 ${BIN_DIR}/expand.sh <${ETC_DIR}/PrivateSettings.php.tmpl >${ETC_DIR}/PrivateSettings.php
 umask $OLD_UMASK
 
-# Run database update to add any tables needed by the installed extensions
-php maintenance/run.php update --quick
-
 # Copy files into MediaWiki locations
 cp -r $ETC_DIR/content/images $WIKI_DIR
 
@@ -91,13 +94,16 @@ cp -r $ETC_DIR/content/images $WIKI_DIR
 function import_page() {
     local title="${1}"
     local src="${2}"
-    (
-        cd $WIKI_DIR;
-        php maintenance/run.php edit \
-            --summary='Installer import' \
-            --no-rc \
-            "${title}" < "$ETC_DIR/content/pages/${src}"
-    )
+    mwmaint edit \
+        --summary='Installer import' \
+        --no-rc \
+        "${title}" < "$ETC_DIR/content/pages/${src}"
 }
 import_page "Project:Privacy policy" "Project/Privacy_policy.wiki"
 import_page "Project:General disclaimer" "Project/General_disclaimer.wiki"
+
+# Load interwiki data
+mwmaint sql "$ETC_DIR/content/sql/interwiki.sql"
+
+# Run database update to add any tables needed by the installed extensions
+mwmaint update --quick
