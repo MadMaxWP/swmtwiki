@@ -125,7 +125,6 @@ $wgDefaultSkin = "vector-2022";
 // Check specific extension documentation for more details.
 wfLoadExtension( 'CodeEditor' );
 wfLoadExtension( 'Gadgets' );
-wfLoadExtension( 'ParserFunctions' );
 wfLoadExtension( 'QuickInstantCommons' );
 wfLoadExtension( 'SyntaxHighlight_GeSHi' );
 wfLoadExtension( 'TemplateData' );
@@ -156,6 +155,9 @@ $wgPluggableAuth_Config['wikimedia'] = [
 		'migrateUsersByUsername' => true,
 	],
 ];
+
+wfLoadExtension( 'ParserFunctions' );
+$wgPFEnableStringFunctions = true;
 
 wfLoadExtension( 'Scribunto' );
 $wgScribuntoDefaultEngine = 'luastandalone';

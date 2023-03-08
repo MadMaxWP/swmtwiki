@@ -10,6 +10,7 @@ VALUES
 ('irc', 'irc://irc.libera.chat/$1', '', '', 0),
 ('ircrc', 'irc://irc.wikimedia.org/$1', '', '', 0),
 ('ircs', 'ircs://irc.libera.chat/$1', '', '', 0),
+('m', 'https://meta.wikimedia.org/wiki/$1', '', '', 0),
 ('mail', 'https://lists.wikimedia.org/postorius/lists/$1.lists.wikimedia.org/', '', '', 0),
 ('mailarchive', 'https://lists.wikimedia.org/pipermail/$1', '', '', 0),
 ('meta', 'https://meta.wikimedia.org/wiki/$1', '', '', 0),

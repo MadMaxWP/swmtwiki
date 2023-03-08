@@ -101,6 +101,8 @@ function import_page() {
 }
 import_page "Project:Privacy policy" "Project/Privacy_policy.wiki"
 import_page "Project:General disclaimer" "Project/General_disclaimer.wiki"
+import_page "MediaWiki:Common.js" "MediaWiki/Common.js"
+import_page "Help:Initial setup" "Help/Initial_setup.wiki"
 
 # Load interwiki data
 mwmaint sql "$ETC_DIR/content/sql/interwiki.sql"
