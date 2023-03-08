@@ -44,6 +44,7 @@ cd $WIKI_DIR/extensions
 git_clone mediawiki/extensions/CodeEditor
 git_clone mediawiki/extensions/CodeMirror
 git_clone mediawiki/extensions/Gadgets
+git_clone mediawiki/extensions/InputBox
 git_clone mediawiki/extensions/Interwiki
 git_clone mediawiki/extensions/JsonConfig
 git_clone mediawiki/extensions/ParserFunctions
@@ -55,6 +56,7 @@ git_clone mediawiki/extensions/TemplateData
 git_clone mediawiki/extensions/TemplateStyles
 git_clone mediawiki/extensions/VisualEditor
 git_clone mediawiki/extensions/WSOAuth
+git_clone mediawiki/extensions/Wikibase
 git_clone mediawiki/extensions/WikiEditor
 
 cd $WIKI_DIR
