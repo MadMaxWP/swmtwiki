@@ -183,7 +183,8 @@ $wgJsonConfigs['Tabular.JsonConfig'] = [
         'license' => 'CC0-1.0',
         'isLocal' => false,
 ];
-$wgJsonConfigModels['Map.JsonConfig'] = 'JsonConfig\JCMapDataContent';          $wgJsonConfigs['Map.JsonConfig'] = [
+$wgJsonConfigModels['Map.JsonConfig'] = 'JsonConfig\JCMapDataContent';
+$wgJsonConfigs['Map.JsonConfig'] = [
         'namespace' => 486,
         'nsName' => 'Data',
         // page name must end in ".map", and contain at least one symbol
