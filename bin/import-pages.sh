@@ -16,10 +16,10 @@ function mwmaint() {
 cd $ETC_DIR/content/pages
 for src in $(find . -type f | cut -d/ -f2-); do
     # Convert file path to title by:
-    # - removing any '.wiki' suffix
+    # - removing any '.mediawiki' suffix
     # - changing `/` to `:`
     # - changing `_` to ` `
-    title=$(echo ${src%.wiki} | tr '/_' ': ')
+    title=$(echo ${src%.mediawiki} | tr '/_' ': ')
     mwmaint edit \
         --summary='import-pages.sh run' \
         --no-rc \
