@@ -33,3 +33,6 @@ An adminstrator account was created when MediaWiki was installed, but that accou
 # <code>webservice shell</code>
 # <code>cd public_html/w</code>
 # <code>php maintenance/run.php createAndPromote --force --sysop --bureaucrat --interface-admin '<span class="CURRENTLOGGEDUSER"><username></span>'</code>
+
+== See also ==
+* [[Project:Mwdemo]]
