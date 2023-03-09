@@ -19,10 +19,12 @@ require_once __DIR__ . '/PrivateSettings.php';
 // $wgOAuthClientSecret in PrivateSettings.php
 
 // ==========================================================================
-// CHANGE THESE for your tool
+// CHANGE THIS FOR YOUR TOOL!
 $wgSitename = 'MediaWiki Toolforge demo';
-$wgServer = 'https://mwdemo.toolforge.org';
 // ==========================================================================
+
+$wlToolName = explode( '.', posix_getpwuid( posix_getuid() )[ 'name' ], 2 )[ 1 ];
+$wgServer = "https://{$wlToolName}.toolforge.org";
 
 $wgScriptPath = '/w';
 $wgArticlePath = '/wiki/$1';
