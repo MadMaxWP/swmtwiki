@@ -22,9 +22,9 @@ $ git checkout -b main
 $ git remote add origin <repository-url>
 $ git pull origin main
 $ git branch --set-upstream-to=origin/main main
-$ webservice php7.4 shell -- bash -x bin/install.sh
-  This will take a while to run. Cloning mediawiki/core is not fast in this
-  environment.
+$ webservice --cpu 1 --mem 2G php7.4 shell -- bash -x bin/install.sh
+  # This step will take about 15 minutes to complete.
+  # Cloning mediawiki/core is likely to be the slowest part of the install.
 $ webservice start
 $ toolforge-jobs load etc/jobs.yaml
 ```
