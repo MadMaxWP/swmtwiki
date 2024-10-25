@@ -199,3 +199,6 @@ $wgJsonConfigs['Tabular.JsonConfig']['remote'] = [
 $wgJsonConfigs['Map.JsonConfig']['remote'] = [
         'url' => 'https://commons.wikimedia.org/w/api.php'
 ];
+
+wfLoadExtension( 'TitleKey' );
+$wgSearchType = MediaWiki\Extension\TitleKey\SearchEngineMySQL::class;

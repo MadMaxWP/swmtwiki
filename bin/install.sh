@@ -54,10 +54,11 @@ git_clone mediawiki/extensions/Scribunto
 git_clone mediawiki/extensions/SyntaxHighlight_GeSHi
 git_clone mediawiki/extensions/TemplateData
 git_clone mediawiki/extensions/TemplateStyles
+git_clone mediawiki/extensions/TitleKey
 git_clone mediawiki/extensions/VisualEditor
 git_clone mediawiki/extensions/WSOAuth
-git_clone mediawiki/extensions/Wikibase
 git_clone mediawiki/extensions/WikiEditor
+git_clone mediawiki/extensions/Wikibase
 
 cd $WIKI_DIR
 cp composer.local.json-sample composer.local.json
