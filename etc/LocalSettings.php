@@ -50,27 +50,10 @@ $wgAllowUserJs = true;
 
 // ==========================================================================
 // Database settings
-/**
- * Read database credentials from the tool's $HOME/replica.my.cnf file.
- * @return array [ "user" => "...", "password" => "..." ]
- */
-function wlDbCredentials() {
-	$uid = posix_getuid();
-	$userinfo = posix_getpwuid( $uid );
-	$home = $userinfo[ 'dir' ];
-	$cnf = "{$home}/replica.my.cnf";
-	$settings = parse_ini_file( $cnf, true, INI_SCANNER_RAW );
-	if ( $settings === false ) {
-		throw new RuntimeException( "Error reading {$cnf}" );
-	}
-	return $settings['client'];
-}
-
 $wgDBtype = 'mysql';
-$wgDBserver = 'tools.db.svc.eqiad.wmflabs';
-$wlCreds = wlDbCredentials();
-$wgDBuser = $wlCreds[ 'user' ];
-$wgDBpassword = $wlCreds[ 'password' ];
+$wgDBserver = 'tools.db.svc.wikimedia.cloud';
+$wgDBuser = getenv( 'TOOL_TOOLSDB_USER' );
+$wgDBpassword = getenv( 'TOOL_TOOLSDB_PASSWORD' );
 $wgDBname = "{$wgDBuser}__mediawiki";
 $wgDBprefix = '';
 $wgDBTableOptions = 'ENGINE=InnoDB, DEFAULT CHARSET=binary';
