@@ -30,7 +30,7 @@ An adminstrator account was created when MediaWiki was installed, but that accou
 # <span class="plainlinks">[{{canonicalurl:Special:     UserLogin|returnto={{urlencode:{{FULLPAGENAME}}|QUERY}}}} Login]</span> if you have not already to create your account.
 # <code>ssh login.toolforge.org</code>
 # <code>become {{#explode:{{SERVERNAME}}|.|0}}</code>
-# <code>webservice php7.4 shell -- bin/mwmaint createAndPromote --force --sysop --bureaucrat --interface-admin '<span class="CURRENTLOGGEDUSER"><username></span>'</code>
+# <code>webservice php8.2 shell -- bin/mwmaint createAndPromote --force --sysop --bureaucrat --interface-admin '<span class="CURRENTLOGGEDUSER"><username></span>'</code>
 
 == See also ==
 * [[Project:Mwdemo]]
