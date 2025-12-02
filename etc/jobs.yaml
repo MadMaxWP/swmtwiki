@@ -1,14 +1,14 @@
 ---
 - name: jobrunner
   command: ./bin/jobrunner.sh
-  image: php8.2
+  image: php8.4
   continuous: true
   emails: onfailure
   filelog-stdout: logs/jobrunner.out
   filelog-stderr: logs/jobrunner.err
 - name: mwupdate
   command: ./bin/update.sh
-  image: php8.2
+  image: php8.4
   # WMF branch cut happens at 02:00 on Tuesdays
   # Run our update at 03:33 on Tuesdays
   #           ┌───────── minute (0 - 59)

@@ -1,4 +1,4 @@
 # https://wikitech.wikimedia.org/wiki/Help:Toolforge/Web#Webservice_templates
 backend: kubernetes
-type: php8.2
+type: php8.4
 mem: 2G
