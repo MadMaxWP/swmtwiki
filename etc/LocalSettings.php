@@ -152,7 +152,6 @@ $wgScribuntoUseCodeEditor = true;
 wfLoadExtension( 'CodeMirror' );
 $wgDefaultUserOptions['usecodemirror'] = 1;
 
-wfLoadExtension( 'Interwiki' );
 $wgGroupPermissions['sysop']['interwiki'] = true;
 
 wfLoadExtension( 'JsonConfig' );
