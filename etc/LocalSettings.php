@@ -110,7 +110,6 @@ $wgDefaultSkin = "vector-2022";
 // Check specific extension documentation for more details.
 wfLoadExtension( 'CodeEditor' );
 wfLoadExtension( 'Gadgets' );
-wfLoadExtension( 'QuickInstantCommons' );
 wfLoadExtension( 'SyntaxHighlight_GeSHi' );
 wfLoadExtension( 'TemplateData' );
 wfLoadExtension( 'TemplateStyles' );
@@ -124,6 +123,13 @@ $wgPluggableAuth_EnableLocalLogin = false;
 $wgGroupPermissions['*']['edit'] = false;
 $wgGroupPermissions['*']['createaccount'] = false;
 $wgGroupPermissions['*']['autocreateaccount'] = true;
+
+wfLoadExtension( 'QuickInstantCommons' );
+// https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy
+$wgQuickInstantCommonsUserAgentInfo = "{$wgServer}; {$wlToolName}.maintainers@toolforge.org";
+// https://www.mediawiki.org/wiki/Common_thumbnail_sizes
+$wgThumbnailSteps = [ 20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840 ];
+$wgThumbnailStepsRatio = 1;
 
 wfLoadExtension( 'WSOAuth' );
 $wgOAuthUri = 'https://meta.wikimedia.org/w/index.php?title=Special:OAuth';
