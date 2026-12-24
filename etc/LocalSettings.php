@@ -1,9 +1,9 @@
 <?php
 // ==========================================================================
-// LocalSettings for your Toolforge hosted wiki.
+// LocalSettings of https://swmtwiki.toolforge.org
 //
 // THIS FILE IS PUBLICLY VIEWABLE!!
-// Do not put any secrets in it. Put those in PrivateSettings.php.
+// Secrets are in envvars, see README.md.
 // ==========================================================================
 
 // Protect against web entry
@@ -11,19 +11,14 @@ if ( !defined( 'MEDIAWIKI' ) ) {
 	exit;
 }
 
-// PrivateSettings.php has non-public secrets (passwords etc.)
-require_once __DIR__ . '/PrivateSettings.php';
-// $wgSecretKey in PrivateSettings.php
-// $wgUpgradeKey in PrivateSettings.php
-// $wgOAuthClientId in PrivateSettings.php
-// $wgOAuthClientSecret in PrivateSettings.php
+$wgSecretKey = getenv( 'MW_SECRET_KEY' );
+$wgUpgradeKey = getenv( 'MW_UPGRADE_KEY' );
+$wgOAuthClientId = getenv( 'OAUTH_CLIENT_ID' );
+$wgOAuthClientSecret = getenv( 'OAUTH_CLIENT_SECRET' );
 
-// ==========================================================================
-// CHANGE THIS FOR YOUR TOOL!
-$wgSitename = 'MediaWiki Toolforge demo';
-// ==========================================================================
+$wgSitename = 'SWMT Wiki';
 
-$wlToolName = explode( '.', posix_getpwuid( posix_getuid() )[ 'name' ], 2 )[ 1 ];
+$wlToolName = 'swmtwiki';
 $wgServer = "https://{$wlToolName}.toolforge.org";
 
 $wgScriptPath = '/w';
@@ -67,6 +62,13 @@ $wgMemCachedServers = [];
 // Keep sessions for 24 hours
 $wgObjectCacheSessionExpiry = 86400;
 $wgCacheDirectory = '/tmp';  // This is ephemeral storage within the container
+// bin/build.sh makes the english messages, other languages are made when needed
+$wgLocalisationCacheConf['store'] = 'array';
+$wgLocalisationCacheConf['storeDirectory'] = getenv( 'MW_L10N_DIR' ) ?: '/tmp/l10n';
+// forget cached pages after every build
+if ( is_readable( "$IP/build-time" ) ) {
+	$wgCacheEpoch = max( $wgCacheEpoch, trim( file_get_contents( "$IP/build-time" ) ) );
+}
 // ==========================================================================
 
 $wgEnableUploads = false;
@@ -113,16 +115,22 @@ wfLoadExtension( 'Gadgets' );
 wfLoadExtension( 'SyntaxHighlight_GeSHi' );
 wfLoadExtension( 'TemplateData' );
 wfLoadExtension( 'TemplateStyles' );
-wfLoadExtension( 'VisualEditor' );
+//wfLoadExtension( 'VisualEditor' );
 wfLoadExtension( 'WikiEditor' );
 
 wfLoadExtension( 'PluggableAuth' );
-$wgPluggableAuth_EnableAutoLogin = false;
-$wgPluggableAuth_EnableLocalLogin = false;
+$wgPluggableAuth_EnableAutoLogin = true;
+$wgPluggableAuth_EnableLocalLogin = true;
 
-$wgGroupPermissions['*']['edit'] = false;
+$wgGroupPermissions['*']['read'] = true;
 $wgGroupPermissions['*']['createaccount'] = false;
 $wgGroupPermissions['*']['autocreateaccount'] = true;
+
+$wgGroupPermissions['*']['editmyoptions'] = false;
+$wgGroupPermissions['user']['editmyoptions'] = false;
+$wgGroupPermissions['editor']['editmyoptions'] = true;
+$wgGroupPermissions['sysop']['editmyoptions'] = true;
+
 
 wfLoadExtension( 'QuickInstantCommons' );
 // https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy
@@ -190,3 +198,11 @@ $wgJsonConfigs['Map.JsonConfig']['remote'] = [
 
 wfLoadExtension( 'TitleKey' );
 $wgSearchType = MediaWiki\Extension\TitleKey\SearchEngineMySQL::class;
+
+// errors go to the logs of the container: toolforge jobs logs web
+foreach ( [ 'exception', 'error', 'fatal', 'OAuth', 'PluggableAuth' ] as $wlGroup ) {
+	$wgDebugLogGroups[$wlGroup] = 'php://stderr';
+}
+
+wfLoadExtension( 'Echo' );
+$wgEchoUseJobQueue = false;
