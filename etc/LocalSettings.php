@@ -156,12 +156,17 @@ $wgHooks['TitleReadWhitelist'][] = static function ( $title, $user, &$whiteliste
 		$whitelisted = true;
 	}
 };
+
+// user rights
 $wgGroupPermissions['*']['createaccount'] = false;
 $wgGroupPermissions['*']['autocreateaccount'] = true;
-
 $wgGroupPermissions['*']['editmyoptions'] = false;
 $wgGroupPermissions['user']['editmyoptions'] = true;
+$wgGroupPermissions['sysop']['interwiki'] = true;
 
+// allow sysops to manually grant and revoke the editor user group
+$wgAddGroups['sysop'][] = 'editor';
+$wgRemoveGroups['sysop'][] = 'editor';
 
 wfLoadExtension( 'QuickInstantCommons' );
 // https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy
@@ -200,8 +205,6 @@ $wgScribuntoUseCodeEditor = true;
 
 wfLoadExtension( 'CodeMirror' );
 $wgDefaultUserOptions['usecodemirror'] = 1;
-
-$wgGroupPermissions['sysop']['interwiki'] = true;
 
 wfLoadExtension( 'JsonConfig' );
 $wgJsonConfigEnableLuaSupport = true;
