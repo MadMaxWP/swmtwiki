@@ -3,15 +3,38 @@ stages: [test, deploy]
 default:
   image: debian:trixie-slim
 
-build:
-  stage: test
+.php:
   before_script:
     - apt-get update -qq
-    - apt-get install -yqq --no-install-recommends ca-certificates composer curl php-apcu php-cli php-curl php-intl php-mbstring php-mysql php-xml unzip
+    - apt-get install -yqq --no-install-recommends ca-certificates composer curl git php-apcu php-cli php-curl php-intl php-mbstring php-mysql php-sqlite3 php-xml unzip
+
+build:
+  extends: .php
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule"
   script:
-    - php -v
-    # stops here when the versions don't fit together
     - bash bin/build.sh
+    - bash bin/check.sh
+
+# newest mediawiki and extensions, runs in the weekly schedule. nothing is pushed or deployed when it fails
+update:
+  extends: .php
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  script:
+    - bash bin/bump.sh
+    - bash bin/build.sh
+    - bash bin/check.sh
+    - |
+      if git diff --quiet versions.txt; then
+        echo "nothing new"
+        exit 0
+      fi
+      git -c user.name="$GITLAB_USER_NAME" -c user.email="$GITLAB_USER_EMAIL" commit -qm "update mediawiki" versions.txt
+      # the deploy job of this pipeline takes it from here, so it needs no second pipeline
+      git push -o ci.skip "https://gitlab-ci-token:$CI_JOB_TOKEN@$CI_SERVER_HOST/$CI_PROJECT_PATH.git" "HEAD:$CI_DEFAULT_BRANCH"
 
 deploy:
   stage: deploy
@@ -23,7 +46,7 @@ deploy:
     API: https://api.svc.toolforge.org/components/v1/tool/swmtwiki
   before_script:
     - apt-get update -qq
-    - apt-get install -yqq --no-install-recoends ca-certificates curl jq
+    - apt-get install -yqq --no-install-recommends ca-certificates curl jq
   script:
     - |
       set -eu
