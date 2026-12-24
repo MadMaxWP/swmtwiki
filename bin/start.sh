@@ -28,7 +28,11 @@ case "${1:-web}" in
         done
         ;;
     autopromote)
-        mwmaint "$PWD/bin/autopromote.php"
+        # renamed users first, so that they are found by their new name
+        code=0
+        mwmaint "$PWD/public/w/extensions/WikimediaAccounts/maintenance/SyncAccounts.php" || code=1
+        mwmaint "$PWD/bin/autopromote.php" || code=1
+        exit $code
         ;;
     *)
         mwmaint "$@"

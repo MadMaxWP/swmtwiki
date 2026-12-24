@@ -1,0 +1,42 @@
+{
+	"name": "WikimediaAccounts",
+	"description": "Keeps the accounts of this wiki on the same person when they are renamed on Wikimedia",
+	"url": "https://gitlab.wikimedia.org/toolforge-repos/swmtwiki",
+	"license-name": "GPL-2.0-or-later",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.45",
+		"extensions": {
+			"UserMerge": "*",
+			"WSOAuth": "*"
+		}
+	},
+	"AutoloadNamespaces": {
+		"WikimediaAccounts\\": "src/"
+	},
+	"ServiceWiringFiles": [ "src/ServiceWiring.php" ],
+	"HookHandlers": {
+		"login": {
+			"class": "WikimediaAccounts\\LoginHook",
+			"services": [ "WikimediaAccounts" ]
+		},
+		"schema": {
+			"class": "WikimediaAccounts\\SchemaHook"
+		}
+	},
+	"Hooks": {
+		"WSOAuthAfterGetUser": "login",
+		"UserLoadAfterLoadFromSession": "login",
+		"LoadExtensionSchemaUpdates": "schema"
+	},
+	"config": {
+		"WikimediaAccountsApi": {
+			"value": "https://meta.wikimedia.org/w/api.php"
+		},
+		"WikimediaAccountsProvider": {
+			"value": "wikimedia",
+			"description": "Name of the login in $wgPluggableAuth_Config"
+		}
+	},
+	"manifest_version": 2
+}

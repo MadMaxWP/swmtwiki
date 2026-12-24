@@ -173,6 +173,10 @@ $wgPluggableAuth_Config['wikimedia'] = [
 	],
 ];
 
+// users who are renamed on wikimedia keep their account here
+wfLoadExtension( 'UserMerge' );
+wfLoadExtension( 'WikimediaAccounts' );
+
 wfLoadExtension( 'ParserFunctions' );
 $wgPFEnableStringFunctions = true;
 
@@ -218,7 +222,7 @@ wfLoadExtension( 'TitleKey' );
 $wgSearchType = MediaWiki\Extension\TitleKey\SearchEngineMySQL::class;
 
 // errors go to the logs of the container: toolforge jobs logs web
-foreach ( [ 'exception', 'error', 'fatal', 'OAuth', 'PluggableAuth' ] as $wlChannel ) {
+foreach ( [ 'exception', 'error', 'fatal', 'OAuth', 'PluggableAuth', 'WikimediaAccounts' ] as $wlChannel ) {
 	$wgDebugLogGroups[$wlChannel] = 'php://stderr';
 }
 

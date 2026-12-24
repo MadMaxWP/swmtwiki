@@ -10,6 +10,7 @@ MediaWiki of https://swmtwiki.toolforge.org, based on [mwdemo](https://gitlab.wi
 | `bin/start.sh` | updates the database and starts the wiki or the job runner |
 | `bin/check.sh` | starts the built wiki in CI, to see if it works |
 | `bin/autopromote.php` | makes global sysops, stewards and global rollbackers editors, every 30 minutes |
+| `extensions/WikimediaAccounts` | keeps the account of users who are renamed on Wikimedia |
 | `toolforge.yaml` | what runs on Toolforge |
 
 Pages and users are in ToolsDB, in `<tool user>__mediawiki`. Uploads are off, nothing is kept in the home directory.
@@ -17,6 +18,12 @@ Pages and users are in ToolsDB, in `<tool user>__mediawiki`. Uploads are off, no
 ## Access
 
 Only editors, bots, admins and bureaucrats can read and edit. Everyone else sees the main page, and with an account also their own user page, talk page and preferences. Give access with the `editor` group in Special:UserRights.
+
+## Renamed users
+
+Users are matched by the ID of their Wikimedia account. When someone is renamed, the account here is renamed at the next login or by the job that runs every 30 minutes, with its rights, edits and user pages.
+
+A second account made after a rename is merged into the first one and removed. When both have a user page or talk page, the histories are joined on the same page and the talk page keeps the text of both. Merges are in Special:Log/usermerge, they can't be undone.
 
 ## Deploy
 

@@ -16,6 +16,7 @@ while read -r dir repo commit; do
 done < versions.txt
 
 cp -r etc/images/. "$wiki/images/"
+cp -r extensions/. "$wiki/extensions/"
 cp etc/LocalSettings.php "$wiki/LocalSettings.php"
 cp "$wiki/composer.local.json-sample" "$wiki/composer.local.json"
 rm -rf "$wiki/tests" "$wiki/docs"
