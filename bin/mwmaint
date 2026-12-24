@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
-# Run a MediaWiki maintenance script
+# runs a maintenance script: bin/mwmaint showSiteStats
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
-set -euo pipefail
-
-cd $HOME/public_html/w
-exec php maintenance/run.php "$@"
+exec bash "$(dirname "$0")/start.sh" "$@"
