@@ -1,0 +1,45 @@
+stages: [test, deploy]
+
+default:
+  image: debian:trixie-slim
+
+build:
+  stage: test
+  before_script:
+    - apt-get update -qq
+    - apt-get install -yqq --no-install-recommends ca-certificates composer curl php-apcu php-cli php-curl php-intl php-mbstring php-mysql php-xml unzip
+  script:
+    - php -v
+    # stops here when the versions don't fit together
+    - bash bin/build.sh
+
+deploy:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  resource_group: deploy
+  timeout: 30 minutes
+  variables:
+    API: https://api.svc.toolforge.org/components/v1/tool/swmtwiki
+  before_script:
+    - apt-get update -qq
+    - apt-get install -yqq --no-install-recoends ca-certificates curl jq
+  script:
+    - |
+      set -eu
+      if [ -z "${TOOLS_DEPLOY_TOKEN:-}" ]; then
+        echo "TOOLS_DEPLOY_TOKEN is not set, skipping the deployment."
+        exit 0
+      fi
+      reply=$(curl -sS --fail-with-body -X POST "$API/deployment?token=$TOOLS_DEPLOY_TOKEN")
+      id=$(echo "$reply" | jq -er '.data.deploy_id')
+      while sleep 10; do
+        reply=$(curl -sS --fail-with-body "$API/deployment/$id?token=$TOOLS_DEPLOY_TOKEN")
+        status=$(echo "$reply" | jq -r '.data.status')
+        echo "Deployment $id: $status"
+        case "$status" in
+          running | pending) ;;
+          successful) exit 0 ;;
+          *) echo "$reply"; exit 1 ;;
+        esac
+      done

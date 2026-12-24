@@ -1,0 +1,25 @@
+# https://wikitech.wikimedia.org/wiki/Help:Toolforge/Deploy_your_tool
+config_version: v1
+source_url: https://gitlab.wikimedia.org/toolforge-repos/swmtwiki/-/raw/main/toolforge.yaml
+components:
+  web:
+    component_type: webservice
+    build:
+      repository: https://gitlab.wikimedia.org/toolforge-repos/swmtwiki
+      ref: main
+    run:
+      mount: none
+      port: 8000
+      health_check_http: /healthz.php
+      cpu: "1"
+      memory: 3Gi
+
+  jobrunner:
+    component_type: continuous
+    build:
+      reuse_from: web
+    run:
+      command: jobrunner
+      mount: none
+      memory: 1Gi
+      emails: onfailure
