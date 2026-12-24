@@ -1,11 +1,3 @@
-# Ignore all dotfiles by default
-/.*
-# Track some specific dotfiles
-!/.inputrc
-!/.lighttpd.conf
-!/.profile
-/error.log
-/logs/
-/public_html
-/replica.my.cnf
-/service.manifest
+/public/w/
+/vendor/
+.env

@@ -1,0 +1,6 @@
+RewriteEngine On
+RewriteRule ^(wiki(/.*)?)?$ /w/index.php [L]
+
+# code that nobody has to open
+RedirectMatch 403 ^/w/(cache|includes|languages|maintenance|vendor)(/|$)
+RedirectMatch 403 ^/w/(build-time|composer\.|LocalSettings)

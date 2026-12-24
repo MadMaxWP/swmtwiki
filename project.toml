@@ -1,0 +1,6 @@
+# python3 is for the colors of code (SyntaxHighlight)
+[_]
+schema-version = "0.2"
+
+[com.heroku.buildpacks.deb-packages]
+install = ["python3"]

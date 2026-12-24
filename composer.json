@@ -1,0 +1,23 @@
+{
+    "name": "toolforge-repos/swmtwiki",
+    "description": "MediaWiki for the small wiki monitoring team",
+    "type": "project",
+    "homepage": "https://swmtwiki.toolforge.org/",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "~8.4.0",
+        "ext-apcu": "*",
+        "ext-calendar": "*",
+        "ext-curl": "*",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "ext-mysqli": "*",
+        "ext-zlib": "*"
+    },
+    "scripts": {
+        "post-install-cmd": "bash bin/build.sh"
+    },
+    "config": {
+        "process-timeout": 1800
+    }
+}
