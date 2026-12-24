@@ -1,37 +1,39 @@
-MediaWiki on Toolforge demo
-===========================
+# swmtwiki
 
-This repo contains helper scripts and other information to assist in running
-a MediaWiki wiki on the Toolforge hosting service.
+MediaWiki of https://swmtwiki.toolforge.org, based on [mwdemo](https://gitlab.wikimedia.org/toolforge-repos/mwdemo).
 
-The wiki will be setup with a number of useful extensions and OAuth
-authentication with the Wikimedia wikis.
+| File | |
+| --- | --- |
+| `etc/LocalSettings.php` | settings of the wiki |
+| `versions.txt` | commit of MediaWiki, every extension and the skin |
+| `bin/build.sh` | puts them in `public/w` while the image is built |
+| `bin/start.sh` | updates the database and starts the wiki or the job runner |
+| `toolforge.yaml` | what runs on Toolforge |
 
-Usage
------
-It is recommended that you fork this repo to start your own MediaWiki on
-Toolforge. This will let you use the forked repo to track your own
-configuration changes.
+Pages and users are in ToolsDB, in `<tool user>__mediawiki`. Uploads are off, nothing is kept in the home directory.
 
-### Installation
-```
-$ ssh login.toolforge.org
-$ become <tool>
-$ git init
-$ git checkout -b main
-$ git remote add origin <repository-url>
-$ git pull origin main
-$ git branch --set-upstream-to=origin/main main
-$ webservice --cpu 1 --mem 2G php8.4 shell -- bash -x bin/install.sh
-  # This step will take about 15 minutes to complete.
-  # Cloning mediawiki/core is likely to be the slowest part of the install.
-$ webservice start
-$ toolforge-jobs load etc/jobs.yaml
-```
-This will have created the wiki and initialized its configuration. There are
-a few more manual steps needed to complete the OAuth setup. See [[Help:Initial
-setup]] in your wiki for more information.
+## Deploy
 
-License
--------
-[GPL-2.0-or-later](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+Pushing to `main` builds the wiki in CI and deploys it, with the CI variable `TOOLS_DEPLOY_TOKEN` (`toolforge components deploy-token create`).
+
+These envvars are needed: `MW_SECRET_KEY`, `MW_UPGRADE_KEY`, `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`.
+
+## Update MediaWiki
+
+    bash bin/bump.sh
+    git commit -am "update mediawiki"
+    git push
+
+## Add an extension
+
+Add a line to `versions.txt` and `wfLoadExtension` to `etc/LocalSettings.php`. Extensions with git submodules, like VisualEditor, need them in `bin/build.sh` too.
+
+## Maintenance scripts
+
+    kubectl exec -it deploy/jobrunner -- launcher bash bin/mwmaint showSiteStats
+
+Logs: `toolforge jobs logs jobrunner`, `toolforge webservice logs`.
+
+## License
+
+GPL-2.0-or-later
