@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "498108199352f6d143ea37f8273d2394",
+    "content-hash": "9692a7edc6afb82c64b676f2959c7ddb",
     "packages": [],
     "packages-dev": [],
     "aliases": [],
@@ -20,6 +20,7 @@
         "ext-intl": "*",
         "ext-mbstring": "*",
         "ext-mysqli": "*",
+        "ext-sodium": "*",
         "ext-zlib": "*"
     },
     "platform-dev": {},

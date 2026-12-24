@@ -12,6 +12,7 @@
         "ext-intl": "*",
         "ext-mbstring": "*",
         "ext-mysqli": "*",
+        "ext-sodium": "*",
         "ext-zlib": "*"
     },
     "scripts": {
