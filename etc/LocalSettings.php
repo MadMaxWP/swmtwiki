@@ -120,7 +120,7 @@ wfLoadExtension( 'WikiEditor' );
 
 wfLoadExtension( 'PluggableAuth' );
 $wgPluggableAuth_EnableAutoLogin = true;
-$wgPluggableAuth_EnableLocalLogin = true;
+$wgPluggableAuth_EnableLocalLogin = false;
 
 $wgGroupPermissions['*']['read'] = true;
 $wgGroupPermissions['*']['edit'] = false;
