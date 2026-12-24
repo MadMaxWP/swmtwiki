@@ -14,6 +14,10 @@ MediaWiki of https://swmtwiki.toolforge.org, based on [mwdemo](https://gitlab.wi
 
 Pages and users are in ToolsDB, in `<tool user>__mediawiki`. Uploads are off, nothing is kept in the home directory.
 
+## Access
+
+Only editors, bots, admins and bureaucrats can read and edit. Everyone else sees the main page, and with an account also their own user page, talk page and preferences. Give access with the `editor` group in Special:UserRights.
+
 ## Deploy
 
 Pushing to `main` builds the wiki in CI and deploys it, with the CI variable `TOOLS_DEPLOY_TOKEN` (`toolforge components deploy-token create`).

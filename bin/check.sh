@@ -25,6 +25,7 @@ require '$wiki/LocalSettings.php';
 \$wgServer = 'http://localhost:8123';
 \$wgSearchType = null;
 \$wgPluggableAuth_EnableAutoLogin = false;
+\$wgGroupPermissions['*']['read'] = true;
 PHP
 export MW_CONFIG_FILE=$tmp/check.php
 php "$wiki/maintenance/run.php" update --quick > "$tmp/update.log" || { cat "$tmp/update.log"; exit 1; }

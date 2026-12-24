@@ -119,11 +119,28 @@ wfLoadExtension( 'TemplateStyles' );
 wfLoadExtension( 'WikiEditor' );
 
 wfLoadExtension( 'PluggableAuth' );
-$wgPluggableAuth_EnableAutoLogin = true;
+$wgPluggableAuth_EnableAutoLogin = false;
 $wgPluggableAuth_EnableLocalLogin = false;
 
-$wgGroupPermissions['*']['read'] = true;
-$wgGroupPermissions['*']['edit'] = false;
+// only these groups can read, edit and move
+foreach ( [ 'read', 'edit', 'move' ] as $wlRight ) {
+	$wgGroupPermissions['*'][$wlRight] = false;
+	$wgGroupPermissions['user'][$wlRight] = false;
+	foreach ( [ 'editor', 'sysop', 'bureaucrat', 'bot' ] as $wlGroup ) {
+		$wgGroupPermissions[$wlGroup][$wlRight] = true;
+	}
+}
+// everyone can see the main page, and users their own user page, talk page and preferences
+$wgWhitelistRead = [ 'Main Page' ];
+$wgHooks['TitleReadWhitelist'][] = static function ( $title, $user, &$whitelisted ) {
+	if ( !$user->isRegistered() ) {
+		return;
+	}
+	$ownPage = $title->inNamespaces( NS_USER, NS_USER_TALK ) && $title->getText() === $user->getName();
+	if ( $ownPage || $title->isSpecial( 'Preferences' ) || $title->isSpecial( 'Mypage' ) || $title->isSpecial( 'Mytalk' ) ) {
+		$whitelisted = true;
+	}
+};
 $wgGroupPermissions['*']['createaccount'] = false;
 $wgGroupPermissions['*']['autocreateaccount'] = true;
 
@@ -201,8 +218,8 @@ wfLoadExtension( 'TitleKey' );
 $wgSearchType = MediaWiki\Extension\TitleKey\SearchEngineMySQL::class;
 
 // errors go to the logs of the container: toolforge jobs logs web
-foreach ( [ 'exception', 'error', 'fatal', 'OAuth', 'PluggableAuth' ] as $wlGroup ) {
-	$wgDebugLogGroups[$wlGroup] = 'php://stderr';
+foreach ( [ 'exception', 'error', 'fatal', 'OAuth', 'PluggableAuth' ] as $wlChannel ) {
+	$wgDebugLogGroups[$wlChannel] = 'php://stderr';
 }
 
 wfLoadExtension( 'Echo' );
