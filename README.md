@@ -8,6 +8,8 @@ MediaWiki of https://swmtwiki.toolforge.org, based on [mwdemo](https://gitlab.wi
 | `versions.txt` | commit of MediaWiki, every extension and the skin |
 | `bin/build.sh` | puts them in `public/w` while the image is built |
 | `bin/start.sh` | updates the database and starts the wiki or the job runner |
+| `bin/check.sh` | starts the built wiki in CI, to see if it works |
+| `bin/autopromote.php` | makes global sysops, stewards and global rollbackers editors, every 30 minutes |
 | `toolforge.yaml` | what runs on Toolforge |
 
 Pages and users are in ToolsDB, in `<tool user>__mediawiki`. Uploads are off, nothing is kept in the home directory.
@@ -20,9 +22,15 @@ These envvars are needed: `MW_SECRET_KEY`, `MW_UPGRADE_KEY`, `OAUTH_CLIENT_ID`, 
 
 ## Update MediaWiki
 
+The weekly pipeline schedule takes the newest commits, builds and checks the wiki, commits `versions.txt` and deploys it. When something fails, the wiki stays as it is. It needs **Allow Git push requests to the repository** in Settings > CI/CD > Job token permissions.
+
+By hand:
+
     bash bin/bump.sh
     git commit -am "update mediawiki"
     git push
+
+To go back, revert the commit.
 
 ## Add an extension
 
