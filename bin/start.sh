@@ -21,10 +21,12 @@ case "${1:-web}" in
         exec env WEB_CONCURRENCY=8 heroku-php-apache2 public/
         ;;
     jobrunner)
+        # bash ignores the stop signal of a deploy without this and gets killed after 30 seconds (exit code 137)
+        trap 'kill $(jobs -p) 2>/dev/null || true; exit 0' TERM INT
         while true; do
-            mwmaint runJobs --type=enotifNotify
-            mwmaint runJobs --wait --maxjobs=20
-            sleep 60
+            mwmaint runJobs --type=enotifNotify & wait $!
+            mwmaint runJobs --wait --maxjobs=20 & wait $!
+            sleep 60 & wait $!
         done
         ;;
     autopromote)
