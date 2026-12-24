@@ -23,3 +23,15 @@ components:
       mount: none
       memory: 1Gi
       emails: onfailure
+
+  autopromote:
+    component_type: scheduled
+    build:
+      reuse_from: web
+    run:
+      command: autopromote
+      schedule: "*/30 * * * *"
+      mount: none
+      memory: 1Gi
+      timeout: 900
+      emails: onfailure

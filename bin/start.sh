@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# every process of the wiki starts with this: web, jobrunner or a maintenance script
+# every process of the wiki starts with this: web, jobrunner, autopromote or a maintenance script
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
 set -euo pipefail
@@ -26,6 +26,9 @@ case "${1:-web}" in
             mwmaint runJobs --wait --maxjobs=20
             sleep 60
         done
+        ;;
+    autopromote)
+        mwmaint "$PWD/bin/autopromote.php"
         ;;
     *)
         mwmaint "$@"
