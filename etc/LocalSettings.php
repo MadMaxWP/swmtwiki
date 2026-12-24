@@ -123,6 +123,7 @@ $wgPluggableAuth_EnableAutoLogin = true;
 $wgPluggableAuth_EnableLocalLogin = true;
 
 $wgGroupPermissions['*']['read'] = true;
+$wgGroupPermissions['*']['edit'] = false;
 $wgGroupPermissions['*']['createaccount'] = false;
 $wgGroupPermissions['*']['autocreateaccount'] = true;
 
