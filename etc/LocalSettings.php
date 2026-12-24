@@ -32,10 +32,12 @@ $wgLogos = [
 	'icon' => "$wgScriptPath/images/6/6f/Logo.svg",
 ];
 
-$wgEnableEmail = false;
+$wgEnableEmail = true;
 $wgEnableUserEmail = true;
-$wgEmergencyContact = 'nobody@🌻.invalid';
-$wgPasswordSender = 'nobody@🌻.invalid';
+$wgSMTP = [ 'host' => 'mail.tools.wmcloud.org', 'port' => 25, 'auth' => false, 'localhost' => 'swmtwiki.toolforge.org' ];
+// replies go to the maintainers
+$wgEmergencyContact = 'swmtwiki.wiki@toolforge.org';
+$wgPasswordSender = 'swmtwiki.wiki@toolforge.org';
 $wgEnotifUserTalk = false;
 $wgEnotifWatchlist = false;
 $wgEmailAuthentication = true;
@@ -121,6 +123,8 @@ wfLoadExtension( 'WikiEditor' );
 wfLoadExtension( 'PluggableAuth' );
 $wgPluggableAuth_EnableAutoLogin = false;
 $wgPluggableAuth_EnableLocalLogin = false;
+// signature, email and real name are not taken from wikimedia, users set them here
+$wgPluggableAuth_EnableLocalProperties = true;
 
 // only these groups can read, edit and move
 foreach ( [ 'read', 'edit', 'move' ] as $wlRight ) {
@@ -137,7 +141,11 @@ $wgHooks['TitleReadWhitelist'][] = static function ( $title, $user, &$whiteliste
 		return;
 	}
 	$ownPage = $title->inNamespaces( NS_USER, NS_USER_TALK ) && $title->getText() === $user->getName();
-	if ( $ownPage || $title->isSpecial( 'Preferences' ) || $title->isSpecial( 'Mypage' ) || $title->isSpecial( 'Mytalk' ) ) {
+	$ownSpecial = array_filter(
+		[ 'Preferences', 'ChangeEmail', 'Confirmemail', 'Mypage', 'Mytalk' ],
+		static fn ( $name ) => $title->isSpecial( $name )
+	);
+	if ( $ownPage || $ownSpecial ) {
 		$whitelisted = true;
 	}
 };
@@ -145,9 +153,7 @@ $wgGroupPermissions['*']['createaccount'] = false;
 $wgGroupPermissions['*']['autocreateaccount'] = true;
 
 $wgGroupPermissions['*']['editmyoptions'] = false;
-$wgGroupPermissions['user']['editmyoptions'] = false;
-$wgGroupPermissions['editor']['editmyoptions'] = true;
-$wgGroupPermissions['sysop']['editmyoptions'] = true;
+$wgGroupPermissions['user']['editmyoptions'] = true;
 
 
 wfLoadExtension( 'QuickInstantCommons' );

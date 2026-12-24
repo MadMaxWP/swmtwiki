@@ -17,7 +17,7 @@ Pages and users are in ToolsDB, in `<tool user>__mediawiki`. Uploads are off, no
 
 ## Access
 
-Only editors, bots, admins and bureaucrats can read and edit. Everyone else sees the main page, and with an account also their own user page, talk page and preferences. Give access with the `editor` group in Special:UserRights.
+Only editors, bots, admins and bureaucrats can read and edit. Everyone else sees the main page, and with an account also their own user page, talk page and preferences, where they can set a signature and an email address. Give access with the `editor` group in Special:UserRights.
 
 ## Renamed users
 
