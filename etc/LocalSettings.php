@@ -98,6 +98,13 @@ $wgDiff3 = "/usr/bin/diff3";
 
 $wgMemoryLimit = '2G';
 
+// the pages are stored with these numbers, without this nobody can see them
+$wgExtraNamespaces[3000] = 'LTA';
+$wgExtraNamespaces[3001] = 'LTA_talk';
+$wgNamespacesWithSubpages[3000] = true;
+$wgNamespacesWithSubpages[3001] = true;
+$wgNamespacesToBeSearchedDefault[3000] = true;
+
 $wgNamespacesWithSubpages[NS_MAIN] = true;
 $wgNamespacesWithSubpages[NS_MEDIAWIKI] = true;
 $wgNamespacesWithSubpages[NS_TEMPLATE] = true;
