@@ -2,6 +2,9 @@
 	"name": "WikimediaAccounts",
 	"description": "Keeps the accounts of this wiki on the same person when they are renamed on Wikimedia",
 	"url": "https://gitlab.wikimedia.org/toolforge-repos/swmtwiki",
+	"author": [
+		"MadMax"
+	],
 	"license-name": "GPL-2.0-or-later",
 	"type": "other",
 	"requires": {
