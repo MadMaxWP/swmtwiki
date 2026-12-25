@@ -103,6 +103,7 @@ $wgExtraNamespaces[3000] = 'LTA';
 $wgExtraNamespaces[3001] = 'LTA_talk';
 $wgNamespacesWithSubpages[3000] = true;
 $wgNamespacesWithSubpages[3001] = true;
+$wgContentNamespaces[] = 3000;
 $wgNamespacesToBeSearchedDefault[3000] = true;
 
 $wgNamespacesWithSubpages[NS_MAIN] = true;
