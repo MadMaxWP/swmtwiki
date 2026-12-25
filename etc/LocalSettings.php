@@ -170,6 +170,9 @@ $wgGroupPermissions['sysop']['interwiki'] = true;
 $wgAddGroups['sysop'][] = 'editor';
 $wgRemoveGroups['sysop'][] = 'editor';
 
+$wgAutoloadClasses['EditorPromotion'] = "$IP/../../bin/EditorPromotion.php";
+$wgHooks['LocalUserCreated'][] = 'EditorPromotion::onLocalUserCreated';
+
 wfLoadExtension( 'QuickInstantCommons' );
 // https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy
 $wgQuickInstantCommonsUserAgentInfo = "{$wgServer}; {$wlToolName}.maintainers@toolforge.org";
