@@ -105,6 +105,7 @@ $wgNamespacesWithSubpages[3000] = true;
 $wgNamespacesWithSubpages[3001] = true;
 $wgContentNamespaces[] = 3000;
 $wgNamespacesToBeSearchedDefault[3000] = true;
+$wgArticleCountMethod = 'any';
 
 $wgNamespacesWithSubpages[NS_MAIN] = true;
 $wgNamespacesWithSubpages[NS_MEDIAWIKI] = true;
