@@ -113,6 +113,7 @@ $wgNamespacesWithSubpages[NS_TEMPLATE] = true;
 
 // ==========================================================================
 // Enabled skins.
+wfLoadSkin( 'MinervaNeue' );
 wfLoadSkin( 'Vector' );
 
 $wgDefaultSkin = "vector-2022";
@@ -123,6 +124,7 @@ $wgDefaultSkin = "vector-2022";
 // Check specific extension documentation for more details.
 wfLoadExtension( 'CodeEditor' );
 wfLoadExtension( 'Gadgets' );
+wfLoadExtension( 'MobileFrontend' );
 wfLoadExtension( 'SyntaxHighlight_GeSHi' );
 wfLoadExtension( 'TemplateData' );
 wfLoadExtension( 'TemplateStyles' );
