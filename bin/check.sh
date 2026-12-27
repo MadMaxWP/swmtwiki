@@ -31,6 +31,16 @@ export MW_CONFIG_FILE=$tmp/check.php
 php "$wiki/maintenance/run.php" update --quick > "$tmp/update.log" || { cat "$tmp/update.log"; exit 1; }
 php -S localhost:8123 -t public > "$tmp/server.log" 2>&1 &
 sleep 2
+curl -fsS --noproxy '*' 'http://localhost:8123/w/api.php?action=query&meta=siteinfo&siprop=extensions&format=json' |
+    php -r '
+        $info = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+        $loaded = array_column($info["query"]["extensions"], "name");
+        $missing = array_diff(["InputBox", "Thanks", "VisualEditor", "Linter", "DiscussionTools"], $loaded);
+        if ($missing) {
+            fwrite(STDERR, "Missing extensions: " . implode(", ", $missing) . PHP_EOL);
+            exit(1);
+        }
+    '
 for title in Main_Page Special:Version Special:RecentChanges Special:UserLogin; do
     curl -fsS --noproxy '*' -o /dev/null "http://localhost:8123/w/index.php?title=$title" || { tail -50 "$tmp/server.log"; exit 1; }
     echo "$title works"

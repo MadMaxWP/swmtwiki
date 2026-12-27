@@ -124,11 +124,13 @@ $wgDefaultSkin = "vector-2022";
 // Check specific extension documentation for more details.
 wfLoadExtension( 'CodeEditor' );
 wfLoadExtension( 'Gadgets' );
+wfLoadExtension( 'InputBox' );
+wfLoadExtension( 'Linter' );
 wfLoadExtension( 'MobileFrontend' );
 wfLoadExtension( 'SyntaxHighlight_GeSHi' );
 wfLoadExtension( 'TemplateData' );
 wfLoadExtension( 'TemplateStyles' );
-//wfLoadExtension( 'VisualEditor' );
+wfLoadExtension( 'VisualEditor' );
 wfLoadExtension( 'WikiEditor' );
 
 wfLoadExtension( 'PluggableAuth' );
@@ -251,3 +253,5 @@ foreach ( [ 'exception', 'error', 'fatal', 'OAuth', 'PluggableAuth', 'WikimediaA
 
 wfLoadExtension( 'Echo' );
 $wgEchoUseJobQueue = false;
+wfLoadExtension( 'Thanks' );
+wfLoadExtension( 'DiscussionTools' );
