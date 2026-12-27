@@ -61,8 +61,10 @@ $wgDBTableOptions = 'ENGINE=InnoDB, DEFAULT CHARSET=binary';
 $wgMainCacheType = CACHE_ACCEL;
 $wgSessionCacheType = CACHE_DB;
 $wgMemCachedServers = [];
-// Keep sessions for 24 hours
+// Store session data for 24 hours and remember logins for 90 days.
 $wgObjectCacheSessionExpiry = 86400;
+$wgRememberMe = 'always';
+$wgExtendedLoginCookieExpiration = 90 * 86400;
 $wgCacheDirectory = '/tmp';  // This is ephemeral storage within the container
 // bin/build.sh makes the english messages, other languages are made when needed
 $wgLocalisationCacheConf['store'] = 'array';
